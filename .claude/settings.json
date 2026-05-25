@@ -1,5 +1,17 @@
 {
   "webPreview": {
     "port": 3000
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm start &"
+          }
+        ]
+      }
+    ]
   }
 }
