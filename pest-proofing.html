@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pest Proofing Power Pack — Stop Pests Cold, For Good</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#060f0d;
+    --bg-alt:#081815;
+    --card:#0e1f1a;
+    --card-2:#0a1f26;
+    --line:#1c3531;
+    --text:#eafff5;
+    --muted:#8fb3ac;
+    --green:#39ff9c;
+    --green-2:#00d68f;
+    --blue:#00c2ff;
+    --blue-2:#0080ff;
+    --red:#ff4d4d;
+    --grad: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:'Space Grotesk', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  ::selection{ background:var(--green); color:#04130f; }
+
+  h1,h2,h3,.bulky{
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    line-height:1.05;
+  }
+
+  .label, .btn, .badge, .card-title, .stat-num, .price-tag{
+    font-family:'Archivo Black', sans-serif;
+  }
+
+  a{ color:inherit; }
+
+  img{ max-width:100%; display:block; }
+
+  /* ===== Scroll progress bar ===== */
+  #progress{
+    position:fixed; top:0; left:0; height:5px; width:0%;
+    background:var(--grad);
+    z-index:9999;
+    box-shadow:0 0 12px var(--green), 0 0 24px var(--blue);
+    transition:width .08s linear;
+  }
+
+  /* ===== Background grid / glow ===== */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(57,255,156,.10), transparent 40%),
+      radial-gradient(circle at 85% 60%, rgba(0,194,255,.12), transparent 45%),
+      radial-gradient(circle at 50% 95%, rgba(57,255,156,.08), transparent 40%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .container{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 24px;
+    position:relative;
+    z-index:1;
+  }
+
+  section{ padding:90px 0; position:relative; z-index:1; }
+
+  /* ===== Reveal on scroll ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity .8s cubic-bezier(.21,.6,.35,1), transform .8s cubic-bezier(.21,.6,.35,1);
+  }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal.delay-1{ transition-delay:.1s; }
+  .reveal.delay-2{ transition-delay:.2s; }
+  .reveal.delay-3{ transition-delay:.3s; }
+
+  /* ===== Nav ===== */
+  nav{
+    position:sticky; top:0; z-index:1000;
+    backdrop-filter:blur(14px);
+    background:rgba(6,15,13,.7);
+    border-bottom:1px solid var(--line);
+  }
+  nav .container{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 24px;
+  }
+  .logo{
+    font-family:'Anton', sans-serif;
+    font-size:20px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+  }
+  .logo span{ color:var(--green); }
+  .nav-cta{
+    display:inline-block;
+    padding:10px 20px;
+    border-radius:999px;
+    background:var(--grad);
+    color:#04130f;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+    text-decoration:none;
+    transition:transform .25s ease, box-shadow .25s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{
+    transform:translateY(-2px) scale(1.04);
+    box-shadow:0 8px 24px rgba(57,255,156,.35), 0 8px 24px rgba(0,194,255,.25);
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    padding:90px 0 70px;
+    text-align:center;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:12px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--green);
+    border:1px solid rgba(57,255,156,.35);
+    background:rgba(57,255,156,.06);
+    padding:8px 16px; border-radius:999px;
+    margin-bottom:28px;
+  }
+  .eyebrow .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--red);
+    box-shadow:0 0 8px var(--red);
+    animation:pulse 1.6s infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:.4; transform:scale(1.4); }
+  }
+
+  .hero h1{
+    font-size:clamp(36px, 6.5vw, 78px);
+    max-width:920px;
+    margin:0 auto 24px;
+  }
+  .hero h1 .hl{
+    background:var(--grad);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p.sub{
+    font-size:clamp(16px, 2vw, 22px);
+    color:var(--muted);
+    max-width:640px;
+    margin:0 auto 40px;
+  }
+
+  /* ===== Buttons ===== */
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    text-transform:uppercase;
+    font-size:16px;
+    letter-spacing:.5px;
+    color:#04130f;
+    background:var(--grad);
+    border:none;
+    padding:20px 38px;
+    border-radius:14px;
+    text-decoration:none;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:transform .3s ease, box-shadow .3s ease;
+    box-shadow:0 10px 30px -8px rgba(0,214,143,.5), 0 10px 30px -8px rgba(0,128,255,.35);
+  }
+  .btn::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,.5), transparent);
+    transform:translateX(-120%);
+    transition:transform .6s ease;
+  }
+  .btn:hover{
+    transform:translateY(-4px) scale(1.03);
+    box-shadow:0 16px 40px -6px rgba(57,255,156,.55), 0 16px 40px -6px rgba(0,194,255,.4);
+  }
+  .btn:hover::after{ transform:translateX(120%); }
+  .btn:active{ transform:translateY(-1px) scale(.99); }
+
+  .btn-sub{
+    display:block; text-align:center;
+    margin-top:14px;
+    font-size:13px;
+    color:var(--muted);
+    letter-spacing:.5px;
+  }
+  .cta-wrap{ text-align:center; margin:36px 0; }
+
+  /* ===== Hero visual ===== */
+  .hero-visual{
+    margin:60px auto 0;
+    max-width:760px;
+    position:relative;
+  }
+  .device-frame{
+    background:linear-gradient(160deg, #102420, #0a1a17);
+    border:1px solid var(--line);
+    border-radius:28px;
+    padding:18px;
+    box-shadow:
+      0 30px 80px -20px rgba(0,214,143,.25),
+      0 30px 80px -20px rgba(0,128,255,.2),
+      inset 0 0 0 1px rgba(255,255,255,.03);
+    transform:perspective(1000px) rotateX(4deg);
+    transition:transform .5s ease;
+  }
+  .device-frame:hover{ transform:perspective(1000px) rotateX(0deg) translateY(-6px); }
+  .device-screen{
+    background:
+      linear-gradient(160deg, rgba(57,255,156,.12), rgba(0,194,255,.12)),
+      #04100d;
+    border-radius:18px;
+    padding:50px 30px;
+    text-align:center;
+    border:1px solid rgba(57,255,156,.15);
+  }
+  .device-screen .pp-title{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(22px, 4vw, 36px);
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin-bottom:8px;
+  }
+  .device-screen .pp-sub{
+    color:var(--green);
+    font-family:'Archivo Black', sans-serif;
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    margin-bottom:30px;
+  }
+  .device-screen .pp-icons{
+    display:flex; justify-content:center; gap:18px; flex-wrap:wrap;
+    font-size:34px;
+    margin-bottom:24px;
+  }
+  .device-screen .pp-icons span{
+    transition:transform .3s ease;
+    cursor:default;
+  }
+  .device-screen .pp-icons span:hover{
+    transform:translateY(-8px) scale(1.2);
+    filter:drop-shadow(0 6px 14px rgba(57,255,156,.5));
+  }
+  .device-screen .pp-tag{
+    display:inline-block;
+    border:1px solid rgba(0,194,255,.4);
+    background:rgba(0,194,255,.08);
+    color:var(--blue);
+    font-size:11px; letter-spacing:2px; text-transform:uppercase;
+    padding:6px 14px; border-radius:999px;
+  }
+
+  /* ===== Section headers ===== */
+  .section-head{ text-align:center; max-width:760px; margin:0 auto 56px; }
+  .section-tag{
+    color:var(--blue);
+    font-size:13px; letter-spacing:4px; text-transform:uppercase;
+    font-family:'Archivo Black', sans-serif;
+    margin-bottom:14px;
+  }
+  .section-head h2{ font-size:clamp(28px, 4.5vw, 48px); }
+  .section-head p{ color:var(--muted); margin-top:16px; font-size:17px; }
+
+  /* ===== Problem section ===== */
+  .problem-list{
+    max-width:760px; margin:0 auto 40px;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .problem-item{
+    display:flex; gap:16px; align-items:flex-start;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--red);
+    border-radius:12px;
+    padding:18px 22px;
+    font-size:16px;
+    transition:transform .25s ease, border-color .25s ease, background .25s ease;
+  }
+  .problem-item:hover{
+    transform:translateX(8px);
+    background:#11211c;
+    border-left-color:var(--green);
+  }
+  .problem-item .x{
+    color:var(--red); font-family:'Archivo Black', sans-serif; font-size:18px;
+    flex-shrink:0;
+  }
+  .problem-statement{
+    max-width:760px; margin:40px auto 0; text-align:center;
+    font-size:clamp(20px,3vw,30px);
+    font-family:'Anton', sans-serif;
+    text-transform:uppercase;
+    line-height:1.3;
+  }
+  .problem-statement span{ color:var(--green); }
+
+  /* ===== Pest split visual ===== */
+  .split-visual{
+    display:grid; grid-template-columns:1fr 1fr;
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    margin:50px 0;
+    min-height:260px;
+  }
+  .split-half{
+    padding:36px 28px;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center;
+    gap:14px;
+    position:relative;
+  }
+  .split-half.bad{
+    background:radial-gradient(circle at 30% 30%, rgba(255,77,77,.15), #0c0a0a 70%);
+  }
+  .split-half.good{
+    background:radial-gradient(circle at 70% 30%, rgba(57,255,156,.16), #06150f 70%);
+  }
+  .split-icon{ font-size:54px; }
+  .split-half h3{ font-size:20px; letter-spacing:1px; }
+  .split-half.bad h3{ color:var(--red); }
+  .split-half.good h3{ color:var(--green); }
+  .split-half p{ color:var(--muted); font-size:14px; max-width:280px; }
+  .split-divider{
+    position:absolute; top:0; bottom:0; left:50%;
+    width:2px;
+    background:var(--grad);
+    box-shadow:0 0 20px var(--green), 0 0 20px var(--blue);
+  }
+  @media (max-width:640px){
+    .split-visual{ grid-template-columns:1fr; }
+    .split-divider{ display:none; }
+  }
+
+  /* ===== Pest icon row (covers all pests) ===== */
+  .pest-row{
+    display:flex; flex-wrap:wrap; justify-content:center; gap:14px;
+    margin:40px 0;
+  }
+  .pest-chip{
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:18px 22px;
+    min-width:96px;
+    transition:transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+  }
+  .pest-chip:hover{
+    transform:translateY(-8px) rotate(-2deg);
+    border-color:var(--green);
+    box-shadow:0 12px 28px -10px rgba(57,255,156,.4);
+  }
+  .pest-chip .emoji{ font-size:32px; }
+  .pest-chip .name{
+    font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--muted);
+    font-family:'Archivo Black', sans-serif;
+  }
+
+  /* ===== Solution body ===== */
+  .solution-body{
+    max-width:760px; margin:0 auto;
+    color:var(--muted); font-size:17px;
+    display:flex; flex-direction:column; gap:18px;
+  }
+  .solution-body strong{ color:var(--text); }
+
+  /* ===== Credentials ===== */
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+  }
+  @media (max-width:760px){ .stat-grid{ grid-template-columns:repeat(2,1fr);} }
+  .stat-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 18px;
+    text-align:center;
+    transition:transform .3s ease, border-color .3s ease;
+  }
+  .stat-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--blue);
+    box-shadow:0 14px 30px -12px rgba(0,194,255,.4);
+  }
+  .stat-num{
+    font-size:clamp(24px,4vw,34px);
+    background:var(--grad);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    margin-bottom:6px;
+  }
+  .stat-label{ font-size:12px; letter-spacing:1px; color:var(--muted); text-transform:uppercase; }
+
+  .cred-quote{
+    max-width:760px; margin:50px auto 0;
+    text-align:center;
+    font-size:18px;
+    color:var(--text);
+    border-left:3px solid var(--green);
+    padding-left:24px;
+    text-align:left;
+  }
+  .cred-quote .who{ display:block; margin-top:12px; color:var(--muted); font-size:14px; }
+
+  /* ===== Benefits ===== */
+  .benefits-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:20px;
+  }
+  @media (max-width:760px){ .benefits-grid{ grid-template-columns:1fr; } }
+  .benefit-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px;
+    transition:transform .3s ease, border-color .3s ease, background .3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .benefit-card::before{
+    content:'';
+    position:absolute; top:-40%; right:-40%;
+    width:140px; height:140px; border-radius:50%;
+    background:var(--grad);
+    opacity:0;
+    filter:blur(40px);
+    transition:opacity .4s ease;
+  }
+  .benefit-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--green);
+    background:#10221c;
+  }
+  .benefit-card:hover::before{ opacity:.25; }
+  .benefit-card .num{
+    font-family:'Anton', sans-serif;
+    font-size:34px;
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--green);
+    margin-bottom:12px;
+    display:block;
+  }
+  .benefit-card h3{
+    font-size:18px; letter-spacing:.5px; margin-bottom:10px;
+    text-transform:none;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+  }
+  .benefit-card p{ color:var(--muted); font-size:14.5px; }
+  .benefit-card .highlight{ color:var(--blue); font-weight:600; }
+
+  /* ===== Testimonials ===== */
+  .testi-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  @media (max-width:880px){ .testi-grid{ grid-template-columns:1fr; } }
+  .testi-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px;
+    display:flex; flex-direction:column; gap:16px;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .testi-card:hover{
+    transform:translateY(-8px) scale(1.015);
+    box-shadow:0 18px 40px -16px rgba(57,255,156,.35);
+  }
+  .stars{ color:var(--green); font-size:16px; letter-spacing:2px; }
+  .testi-card p{ font-size:15px; color:var(--text); }
+  .testi-who{
+    font-family:'Archivo Black', sans-serif;
+    font-size:12px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--blue);
+  }
+
+  /* ===== Offer / value stack ===== */
+  .value-stack{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:36px;
+    max-width:680px; margin:0 auto;
+  }
+  .value-row{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 0;
+    border-bottom:1px dashed var(--line);
+    font-size:15px;
+    transition:padding-left .25s ease, color .25s ease;
+  }
+  .value-row:hover{ padding-left:8px; color:var(--green); }
+  .value-row:last-of-type{ border-bottom:none; }
+  .value-row .price{ font-family:'Archivo Black', sans-serif; color:var(--muted); }
+  .value-total{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:20px; padding-top:20px; border-top:2px solid var(--line);
+    font-family:'Archivo Black', sans-serif; font-size:18px;
+  }
+  .value-total .price{ text-decoration:line-through; color:var(--muted); }
+  .today-price{
+    text-align:center; margin-top:28px;
+    padding:24px;
+    border-radius:16px;
+    background:linear-gradient(135deg, rgba(57,255,156,.12), rgba(0,194,255,.12));
+    border:1px solid rgba(57,255,156,.3);
+  }
+  .today-price .label{
+    font-size:12px; letter-spacing:3px; text-transform:uppercase; color:var(--muted);
+    margin-bottom:8px;
+  }
+  .today-price .price-tag{
+    font-size:clamp(48px,8vw,72px);
+    background:var(--grad);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    line-height:1;
+  }
+  .today-price .price-tag sup{ font-size:0.4em; }
+  .today-price .note{ color:var(--muted); font-size:13px; margin-top:8px; }
+
+  /* ===== Guarantee ===== */
+  .guarantee-box{
+    max-width:760px; margin:0 auto;
+    text-align:center;
+    background:linear-gradient(160deg, rgba(0,194,255,.08), rgba(57,255,156,.05));
+    border:1px solid rgba(0,194,255,.25);
+    border-radius:24px;
+    padding:50px 36px;
+  }
+  .shield{
+    width:90px; height:90px; margin:0 auto 24px;
+    border-radius:50%;
+    background:var(--grad);
+    display:flex; align-items:center; justify-content:center;
+    font-size:42px;
+    box-shadow:0 0 0 8px rgba(57,255,156,.08), 0 0 40px rgba(0,194,255,.4);
+    animation:float 3.5s ease-in-out infinite;
+  }
+  @keyframes float{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+  .guarantee-box h2{ font-size:clamp(24px,4vw,36px); margin-bottom:16px; }
+  .guarantee-box p{ color:var(--muted); font-size:16px; max-width:560px; margin:0 auto 8px; }
+  .guarantee-box strong{ color:var(--green); }
+
+  /* ===== Scarcity ===== */
+  .scarcity-box{
+    max-width:760px; margin:0 auto;
+    text-align:center;
+    border:1px solid rgba(255,77,77,.4);
+    background:rgba(255,77,77,.06);
+    border-radius:20px;
+    padding:36px;
+  }
+  .scarcity-box .warn-icon{
+    font-size:40px; margin-bottom:14px;
+    animation:pulse 1.6s infinite;
+    display:inline-block;
+  }
+  .scarcity-box h2{ font-size:clamp(22px,4vw,32px); color:var(--red); margin-bottom:14px; }
+  .scarcity-box p{ color:var(--muted); font-size:16px; max-width:560px; margin:0 auto; }
+  .scarcity-box .price-compare{
+    margin-top:20px; font-family:'Archivo Black', sans-serif; font-size:20px;
+  }
+  .scarcity-box .price-compare .old{ color:var(--muted); text-decoration:line-through; margin-right:12px; }
+  .scarcity-box .price-compare .new{ color:var(--green); }
+
+  /* ===== Warning / cost of not acting ===== */
+  .warning-list{
+    max-width:760px; margin:40px auto 0;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  .warning-item{
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:16px 20px;
+    font-size:15px;
+    transition:border-color .25s ease, transform .25s ease;
+  }
+  .warning-item:hover{ border-color:var(--red); transform:translateX(6px); }
+  .warning-item .icon{ font-size:18px; flex-shrink:0; }
+  .or-block{
+    max-width:760px; margin:36px auto 0;
+    text-align:center;
+    padding:28px;
+    border-radius:16px;
+    border:1px solid rgba(57,255,156,.3);
+    background:rgba(57,255,156,.06);
+    font-size:17px;
+  }
+  .or-block strong{ color:var(--green); }
+
+  /* ===== Final CTA ===== */
+  .final-cta{ text-align:center; }
+  .final-cta h2{ font-size:clamp(28px,5vw,52px); margin-bottom:18px; }
+  .final-cta p{ color:var(--muted); font-size:17px; max-width:600px; margin:0 auto 30px; }
+
+  /* ===== PS box ===== */
+  .ps-box{
+    max-width:760px; margin:0 auto;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:30px;
+    font-size:14.5px;
+    color:var(--muted);
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .ps-box strong{ color:var(--text); }
+  .ps-box .pp{
+    border-left:3px solid var(--blue);
+    padding-left:16px;
+    font-style:italic;
+  }
+
+  /* ===== Footer ===== */
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 0;
+    text-align:center;
+  }
+  footer p{ color:var(--muted); font-size:12.5px; max-width:760px; margin:0 auto 10px; }
+  footer .logo{ margin-bottom:16px; justify-content:center; display:flex; }
+
+  /* sticky mobile cta */
+  .sticky-cta{
+    position:fixed; bottom:0; left:0; right:0;
+    z-index:998;
+    background:rgba(6,15,13,.92);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);
+    padding:12px 16px;
+    display:none;
+    text-align:center;
+  }
+  .sticky-cta .btn{ width:100%; justify-content:center; padding:16px; font-size:14px; }
+  @media (max-width:680px){
+    .sticky-cta{ display:block; }
+    body{ padding-bottom:74px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="container">
+    <div class="logo">PEST<span>PROOF</span>ING</div>
+    <a href="#offer" class="nav-cta">Get Instant Access</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero container">
+  <div class="eyebrow reveal in"><span class="dot"></span> 10,000+ homeowners pest-free, naturally</div>
+
+  <h1 class="reveal in">Finally: Stop Pests Cold <span class="hl">Without Paying a Single Dollar</span> to an Exterminator</h1>
+
+  <p class="sub reveal in delay-1">
+    The complete DIY pest-proofing system that protects every room in your home —
+    naturally, permanently, and on your schedule.
+  </p>
+
+  <div class="cta-wrap reveal in delay-2">
+    <a href="#offer" class="btn">Yes! Give Me Instant Access for Just $17 →</a>
+    <span class="btn-sub">Secure checkout · Instant PDF delivery · 60-Day money-back guarantee</span>
+  </div>
+
+  <div class="hero-visual reveal in delay-3">
+    <div class="device-frame">
+      <div class="device-screen">
+        <div class="pp-tag">Digital Guide · Instant Download</div>
+        <div class="pp-title" style="margin-top:18px;">Pest Proofing<br>Power Pack</div>
+        <div class="pp-sub">Room-by-room · Chemical-free · Permanent</div>
+        <div class="pp-icons">
+          <span title="Mice">🐭</span>
+          <span title="Cockroach">🪳</span>
+          <span title="Ants">🐜</span>
+          <span title="Spiders">🕷️</span>
+          <span title="Wasps">🐝</span>
+          <span title="Bed bugs">🛏️</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROBLEM / AGITATE ============ -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">The Problem</div>
+      <h2>Sound Familiar?</h2>
+    </div>
+
+    <div class="problem-list">
+      <div class="problem-item reveal"><span class="x">✕</span> You spot a trail of ants across your kitchen counter. <strong>Again.</strong></div>
+      <div class="problem-item reveal delay-1"><span class="x">✕</span> You patched that gap near the baseboard three weeks ago. You bought the spray. You tried the "natural" remedy from Facebook.</div>
+      <div class="problem-item reveal delay-2"><span class="x">✕</span> <strong>Still there.</strong></div>
+      <div class="problem-item reveal"><span class="x">✕</span> So you call a pest control company. They charge you <strong>$180</strong> for a visit, spray something that smells like chemicals, and hand you a quote for a <strong>$600 annual contract.</strong></div>
+      <div class="problem-item reveal delay-1"><span class="x">✕</span> Two weeks later? The ants are back. The mice are scratching in the walls again. The cockroaches are waiting for the lights to go off.</div>
+    </div>
+
+    <div class="split-visual reveal">
+      <div class="split-divider"></div>
+      <div class="split-half bad">
+        <div class="split-icon">⚠️🐀</div>
+        <h3>Untreated Home</h3>
+        <p>Hidden nests behind walls, chewed wiring, and infestations multiplying out of sight.</p>
+      </div>
+      <div class="split-half good">
+        <div class="split-icon">🛡️✅</div>
+        <h3>Pest-Proofed Home</h3>
+        <p>Entry points sealed, natural deterrents in place, and a family that can finally relax.</p>
+      </div>
+    </div>
+
+    <p class="problem-statement reveal">
+      You're not dealing with a <span>pest problem.</span><br>
+      You're dealing with a <span>system problem.</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ SOLUTION ============ -->
+<section style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">The Solution</div>
+      <h2>Introducing the Pest Proofing Power Pack</h2>
+    </div>
+
+    <div class="solution-body reveal">
+      <p>A comprehensive, plain-English digital guide that walks you through exactly how to <strong>pest-proof your home room by room</strong> — using both DIY prevention methods and natural solutions — so you stop the problem at the source instead of chasing it forever.</p>
+      <p>This isn't a list of tips you could Google. This is a structured system: <strong>identify the entry points, seal them, treat the active problem, and build a home pests simply can't use as a base.</strong></p>
+      <p>Whether you're dealing with ants, cockroaches, mice, spiders, mosquitoes, or anything in between — this guide covers it. Room by room. Season by season. <strong>Chemical-free option included for every solution.</strong></p>
+    </div>
+
+    <div class="pest-row reveal">
+      <div class="pest-chip"><span class="emoji">🐀</span><span class="name">Rats &amp; Mice</span></div>
+      <div class="pest-chip"><span class="emoji">🛏️</span><span class="name">Bed Bugs</span></div>
+      <div class="pest-chip"><span class="emoji">🪳</span><span class="name">Cockroach</span></div>
+      <div class="pest-chip"><span class="emoji">🐜</span><span class="name">Ants</span></div>
+      <div class="pest-chip"><span class="emoji">🕷️</span><span class="name">Spiders</span></div>
+      <div class="pest-chip"><span class="emoji">🐝</span><span class="name">Wasps</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CREDENTIALS ============ -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Why Trust This Guide</div>
+      <h2>Built By Someone Who's Actually Tested It</h2>
+      <p>A Forbes-featured digital entrepreneur with 12+ years building and publishing digital education products that have sold over $500,000+ across multiple platforms.</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card reveal"><div class="stat-num">Forbes</div><div class="stat-label">Featured Entrepreneur</div></div>
+      <div class="stat-card reveal delay-1"><div class="stat-num">$500K+</div><div class="stat-label">Digital Product Sales</div></div>
+      <div class="stat-card reveal delay-2"><div class="stat-num">10+</div><div class="stat-label">Published Guides</div></div>
+      <div class="stat-card reveal delay-3"><div class="stat-num">10,000+</div><div class="stat-label">Customers Helped</div></div>
+    </div>
+
+    <div class="cred-quote reveal">
+      "A guide that isn't brutally practical is useless. The Pest Proofing Power Pack was built to be the resource I wished existed — no fluff, no vague advice, no 'call a professional.'"
+      <span class="who">Real-world tested. Zero theory filler.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFITS ============ -->
+<section style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">What's Inside</div>
+      <h2>Here's Exactly What You Get</h2>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <span class="num">01</span>
+        <h3>The Room-by-Room Pest Audit</h3>
+        <p>A walkthrough of every room with the exact entry points, hiding spots, and vulnerabilities you need to seal first. <span class="highlight">Most people miss the 3 spots that account for 80% of all infestations.</span></p>
+      </div>
+      <div class="benefit-card reveal delay-1">
+        <span class="num">02</span>
+        <h3>The Natural Solutions Arsenal</h3>
+        <p>Chemical-free treatments for every common pest using ingredients you likely already have — diatomaceous earth, essential oils, and vinegar-based deterrents done correctly.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="num">03</span>
+        <h3>The Prevention Protocol</h3>
+        <p>The simple habits and one-time fixes that stop infestations from starting in the first place. <span class="highlight">Do this once and you're done.</span></p>
+      </div>
+      <div class="benefit-card reveal delay-1">
+        <span class="num">04</span>
+        <h3>The Seasonal Pest Calendar</h3>
+        <p>Which pests are most active in spring, summer, fall, and winter — and the exact steps to take before each season hits, not after.</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="num">05</span>
+        <h3>The Mice &amp; Rodent Blueprint</h3>
+        <p>The three-step method to locate entry points, cut off food sources, and remove existing rodents <span class="highlight">without poison that harms your pets or kids.</span></p>
+      </div>
+      <div class="benefit-card reveal delay-1">
+        <span class="num">06</span>
+        <h3>The Fast-Action Emergency Guide</h3>
+        <p>Have an active infestation right now? This section tells you what to do in the next 24 hours to stop it from spreading.</p>
+      </div>
+      <div class="benefit-card reveal" style="grid-column:1/-1;">
+        <span class="num">07</span>
+        <h3>The "Never Again" Checklist</h3>
+        <p>A printable maintenance checklist so your home stays protected year after year with <span class="highlight">less than 30 minutes of effort per season.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Real Results</div>
+      <h2>What Homeowners Are Saying</h2>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"I'd been paying $65 a month for a pest control service for two years. After going through this guide over a weekend, I cancelled the contract. Found three entry points I never would have spotted. Haven't seen a single ant in the kitchen since."</p>
+        <div class="testi-who">— Karen M., Homeowner, Ohio</div>
+      </div>
+      <div class="testi-card reveal delay-1">
+        <div class="stars">★★★★★</div>
+        <p>"The mice section alone was worth 10x the price. I'd tried everything — traps, poison, you name it. The guide showed me the one gap behind my dishwasher I'd completely missed. Problem solved in 48 hours."</p>
+        <div class="testi-who">— David T., Homeowner, Texas</div>
+      </div>
+      <div class="testi-card reveal delay-2">
+        <div class="stars">★★★★★</div>
+        <p>"My son has asthma so chemical sprays were never an option. This guide gave me a complete natural protocol. No chemicals, no pest company, no stress. I went from seeing cockroaches every night to nothing in about two weeks."</p>
+        <div class="testi-who">— Michelle R., Homeowner, Florida</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OFFER ============ -->
+<section id="offer" style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">The Offer</div>
+      <h2>Everything You Get Today</h2>
+    </div>
+
+    <div class="value-stack reveal">
+      <div class="value-row"><span>Pest Proofing Power Pack — Core Guide</span><span class="price">$37</span></div>
+      <div class="value-row"><span>Seasonal Pest Calendar &amp; Action Planner</span><span class="price">$17</span></div>
+      <div class="value-row"><span>Printable "Never Again" Maintenance Checklist</span><span class="price">$9</span></div>
+      <div class="value-row"><span>Emergency 24-Hour Infestation Response Guide</span><span class="price">$17</span></div>
+      <div class="value-total"><span>Total Value</span><span class="price">$80</span></div>
+
+      <div class="today-price">
+        <div class="label">Your Price Today</div>
+        <div class="price-tag"><sup>$</sup>17</div>
+        <div class="note">One-time payment · Instant digital access · No subscriptions</div>
+      </div>
+    </div>
+
+    <div class="cta-wrap reveal">
+      <a href="#" class="btn">Yes! Give Me Instant Access for Just $17 →</a>
+      <span class="btn-sub">Secure checkout · Instant PDF delivery · 60-Day money-back guarantee</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUARANTEE ============ -->
+<section>
+  <div class="container">
+    <div class="guarantee-box reveal">
+      <div class="shield">🛡️</div>
+      <h2>You Risk Absolutely Nothing</h2>
+      <p><strong>60-Day Money-Back Guarantee.</strong></p>
+      <p>Go through the entire Pest Proofing Power Pack. Implement the room-by-room system. Use the natural solutions. Run the prevention protocol.</p>
+      <p>If you don't see a real, noticeable reduction in pest activity within 60 days — for any reason — just email us for a full refund. <strong>Every penny. No questions, no hoops.</strong></p>
+      <p style="margin-top:18px; color:var(--text); font-weight:600;">The only way you lose is if you do nothing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCARCITY ============ -->
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="scarcity-box reveal">
+      <div class="warn-icon">⚠️</div>
+      <h2>Introductory Pricing Warning</h2>
+      <p>The Pest Proofing Power Pack is currently available at the launch price of just $17. This price will increase once the introductory window closes.</p>
+      <div class="price-compare"><span class="old">$37</span><span class="new">$17 Today Only</span></div>
+    </div>
+
+    <div class="cta-wrap reveal">
+      <a href="#offer" class="btn">Claim Your Copy at $17 Before the Price Goes Up →</a>
+      <span class="btn-sub">Instant access · PDF delivered to your inbox within 2 minutes</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WARNING / COST OF NOT ACTING ============ -->
+<section style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-tag">Think About It</div>
+      <h2>What Happens If You Close This Page?</h2>
+      <p>Nothing changes. And six months from now, you'll still be dealing with the same problems:</p>
+    </div>
+
+    <div class="warning-list">
+      <div class="warning-item reveal"><span class="icon">💸</span> Still paying $65–$180 per visit for a pest control company that treats symptoms, not causes.</div>
+      <div class="warning-item reveal delay-1"><span class="icon">🐜</span> Still waking up to find ants in your kitchen, mice in your walls, or cockroaches behind your appliances.</div>
+      <div class="warning-item reveal"><span class="icon">☣️</span> Still using harsh chemical sprays around your kids, your pets, and your food.</div>
+      <div class="warning-item reveal delay-1"><span class="icon">🔧</span> Still patching the same gaps without knowing where the real entry points are.</div>
+      <div class="warning-item reveal"><span class="icon">📉</span> Still spending money — on products, on services, on replacements — without solving the underlying problem.</div>
+    </div>
+
+    <div class="or-block reveal">
+      Or you spend <strong>$17 today</strong>, spend a weekend with this guide, and never deal with this the same way again.
+      <br><br>The choice is yours. <strong>But the pests aren't waiting.</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final-cta">
+  <div class="container">
+    <h2 class="reveal">Ready to Pest-Proof Your Home for Good?</h2>
+    <p class="reveal delay-1">Click below, complete your secure checkout in under 60 seconds, and get instant access to the complete Pest Proofing Power Pack — delivered straight to your inbox.</p>
+    <div class="cta-wrap reveal delay-2">
+      <a href="#offer" class="btn">Yes! I Want the Pest Proofing Power Pack →</a>
+      <span class="btn-sub">$17 one-time · 60-day guarantee · Instant PDF access</span>
+    </div>
+
+    <div class="ps-box reveal delay-3" style="margin-top:60px;">
+      <p><strong>P.S.</strong> — The Pest Proofing Power Pack is $17 today. That's less than a single can of bug spray that won't fix the underlying problem. You get the complete room-by-room system, the natural solutions arsenal, the seasonal pest calendar, the emergency 24-hour guide, and the printable maintenance checklist. Backed by a 60-day, no-questions-asked money-back guarantee.</p>
+      <p class="pp"><strong>P.P.S.</strong> — "I'd been spending $780 a year on a pest control contract. This guide cost me $17 and two weekends. I won't be renewing that contract." — James K., Arizona</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="logo">PEST<span>PROOF</span>ING</div>
+    <p>Results mentioned are illustrative of what is possible with consistent application of the methods inside. Individual results will vary based on home conditions, pest type, and effort applied.</p>
+    <p>© 2026 Pest Proofing Power Pack. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="#offer" class="btn">Get Instant Access — $17 →</a>
+</div>
+
+<script>
+  // Scroll progress bar
+  const progress = document.getElementById('progress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    progress.style.width = scrolled + '%';
+  }
+  document.addEventListener('scroll', updateProgress);
+  updateProgress();
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
