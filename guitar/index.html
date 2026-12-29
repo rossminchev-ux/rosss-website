@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First song guitar practice</title>
+<meta name="claude:search" content="A guitar practice app for beginners over 50, companion to the guide Play Your First Song This Weekend. Step through big chord diagrams for G, C, D and E minor, play along with an adjustable metronome, and tick off a seven-day practice checklist. Large text and buttons on white and honey yellow, with a dark wood guitar neck. Also: chord chart, click track, practice tracker.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#1c1310);
+  --ink:light-dark(#2a1812,#fff3df);
+  --honey:light-dark(#ffc83d,#4a2f1c);
+  --soft:light-dark(#fff0c7,#30201a);
+  --line:light-dark(#8a6a55,#a58570);
+  --blue:light-dark(#0d4fb8,#8fc0ff);
+  --on-blue:light-dark(#ffffff,#10203a);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.25rem/1.45 "Atkinson Hyperlegible",Verdana,sans-serif;display:flex;flex-direction:column}
+h1,h2,p,ol{margin:0}
+h1{font-size:1.25rem;line-height:1.2}
+h2{font-size:clamp(2rem,8vw,3rem);line-height:1.05}
+button{font:inherit;font-weight:700;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+header{background:var(--honey);padding:12px max(5vw,16px)}
+main{flex:1;overflow-y:auto}
+section{max-width:900px;min-height:100%;margin:auto;padding:20px max(4vw,16px) 28px}
+
+.big{min-height:64px;border-radius:16px;border:3px solid var(--blue);background:var(--blue);color:var(--on-blue);padding:8px 20px;font-size:1.4rem}
+.plain{background:var(--bg);color:var(--blue)}
+
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{border:0;border-top:6px solid transparent;background:none;min-height:68px;padding:4px;font-size:1.1rem}
+nav button[aria-current]{background:var(--honey);border-top-color:var(--blue)}
+nav button:focus-visible{outline-offset:-5px}
+#running{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px max(4vw,16px);background:var(--soft)}
+#running button{min-height:52px;font-size:1.15rem}
+
+#chords{display:grid;gap:10px;align-content:start;text-align:center;padding-top:12px;padding-bottom:0}
+#neck{display:block;width:100%;height:auto;max-height:max(250px,42vh)}
+#title{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#tip{background:var(--soft);border-radius:16px;padding:8px 14px;text-align:left}
+#key{font-size:1.1rem;padding-bottom:8px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:sticky;bottom:0;background:var(--bg);padding:8px 0 10px}
+@media(min-width:680px){
+  #chords{grid-template-columns:1fr 1fr;column-gap:32px;align-content:center}
+  #neck{grid-area:1/1/5/2;max-height:66vh}
+  #title,#key,#tip,.pair{grid-column:2}
+}
+
+#metronome{display:grid;gap:18px;align-content:center;justify-items:center;text-align:center}
+#beats{display:flex;gap:16px}
+#beats i{width:48px;height:48px;border-radius:50%;border:4px solid var(--line)}
+#beats i.on{background:var(--honey);border-color:var(--ink)}
+:root[data-theme=dark] #beats i.on{background:#ffc83d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #beats i.on{background:#ffc83d}}
+#bpm{display:block;font-size:clamp(5rem,24vw,8rem);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#play{width:min(100%,420px);min-height:88px;font-size:2rem}
+.speed{width:min(100%,520px);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:14px;align-items:center}
+.speed .big{padding:0;font-size:2rem;line-height:1}
+#rate{-webkit-appearance:none;appearance:none;width:100%;height:56px;margin:0;background:none;cursor:pointer}
+#rate::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:var(--honey);border:2px solid var(--line)}
+#rate::-moz-range-track{height:14px;border-radius:8px;background:var(--honey);border:2px solid var(--line)}
+#rate::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-16px;border-radius:50%;background:var(--blue);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--blue)}
+#rate::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:var(--blue);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--blue)}
+
+#bar{height:28px;border-radius:14px;border:3px solid var(--line);overflow:hidden;margin:14px 0 8px}
+#fill{height:100%;width:0;background:var(--blue);transition:width .3s}
+#days{list-style:none;padding:0;margin-top:18px}
+#days li{border-top:2px solid var(--line);padding:16px 0}
+#days label{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;cursor:pointer}
+#days input{appearance:none;-webkit-appearance:none;width:52px;height:52px;margin:0;border:4px solid var(--blue);border-radius:14px;display:grid;place-items:center;cursor:pointer}
+#days input:checked{background:var(--blue)}
+#days input:checked::after{content:"";width:14px;height:26px;margin-top:-6px;border:solid var(--on-blue);border-width:0 6px 6px 0;transform:rotate(45deg)}
+#days b{display:block;font-size:1.4rem;line-height:1.25}
+#days .go{margin:10px 0 0 68px;min-height:52px;font-size:1.15rem}
+#note{font-size:1.1rem;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Play Your First Song This Weekend</h1></header>
+<main>
+  <section id="chords" aria-label="Chords">
+    <div id="title" aria-live="polite"><h2 id="name"></h2><p id="count"></p></div>
+    <svg id="neck" viewBox="0 0 340 338" role="img"></svg>
+    <p id="tip"></p>
+    <p id="key"><b>1</b> pointer, <b>2</b> middle, <b>3</b> ring finger.<br><b>O</b> play it open. <b>X</b> don’t play it.</p>
+    <div class="pair"><button class="big plain" id="back">Back</button><button class="big" id="next">Next</button></div>
+  </section>
+
+  <section id="metronome" aria-label="Metronome" hidden>
+    <div id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p><span id="bpm">60</span>beats a minute</p>
+    <button class="big" id="play">Start</button>
+    <div class="speed">
+      <button class="big plain" id="slower" aria-label="A little slower">−</button>
+      <input type="range" id="rate" min="40" max="140" value="60" aria-label="Speed in beats a minute">
+      <button class="big plain" id="faster" aria-label="A little faster">+</button>
+    </div>
+    <p>Slide left for slower, right for faster.</p>
+    <p id="sound">No sound? Turn your volume up and switch off silent mode.</p>
+  </section>
+
+  <section id="plan" aria-label="Seven-day plan" hidden>
+    <h2>Your seven days</h2>
+    <div id="bar" role="progressbar" aria-label="Days done" aria-valuemin="0" aria-valuemax="7"><div id="fill"></div></div>
+    <p id="progress" aria-live="polite"></p>
+    <ol id="days"></ol>
+    <p id="note">Your ticks are saved on this phone or computer, in this browser.</p>
+  </section>
+</main>
+<div id="running" hidden><span>Metronome is on</span><button class="big" id="stop">Stop</button></div>
+<nav aria-label="Main">
+  <button data-view="chords">Chords</button>
+  <button data-view="metronome">Metronome</button>
+  <button data-view="plan">7-day plan</button>
+</nav>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+};
+
+/* ---------- Chords ----------
+   Strings run thickest (low E) to thinnest (high E).
+   frets: 0 = open, null = don't play. fingers: 1 pointer, 2 middle, 3 ring. */
+const CHORDS = [
+  {id:'G',  name:'G',       frets:[3,2,0,0,0,3],       fingers:[2,1,0,0,0,3],
+   tip:'Curl your fingers and press with the tips. Then strum all six strings.'},
+  {id:'C',  name:'C',       frets:[null,3,2,0,1,0],    fingers:[0,3,2,0,1,0],
+   tip:'Press close to the metal bar, not on top of it. You will need less force.'},
+  {id:'D',  name:'D',       frets:[null,null,0,2,3,2], fingers:[0,0,0,1,3,2],
+   tip:'Your fingers make a small triangle. Strum only the four thinnest strings.'},
+  {id:'Em', name:'E minor', frets:[0,2,2,0,0,0],       fingers:[0,2,3,0,0,0],
+   tip:'This is the easiest one. Keep two fingers side by side, then strum every string.'}
+];
+const FINGER = ['', 'pointer', 'middle', 'ring'];
+const STRING = ['low E', 'A', 'D', 'G', 'B', 'high E'];
+let at = Math.max(0, CHORDS.findIndex(c => c.id === store.get('guitar.chord', 'G')));
+
+function drawNeck(c) {
+  const X = s => 60 + s * 46, TOP = 48, GAP = 82, H = GAP * 3;
+  let g = `<rect x="38" y="${TOP}" width="274" height="${H + 14}" fill="#4a2a1c"/>
+    <rect x="38" y="${TOP}" width="8" height="${H + 14}" fill="#6b412c"/>
+    <rect x="304" y="${TOP}" width="8" height="${H + 14}" fill="#331b11"/>`;
+  for (let f = 1; f <= 3; f++) {
+    const y = TOP + f * GAP;
+    g += `<rect x="38" y="${y - 3}" width="274" height="6" fill="#c9c3ba"/><rect x="38" y="${y + 1}" width="274" height="2" fill="#8d867d"/>
+      <text x="18" y="${y - GAP / 2 + 8}" font-size="22" fill="var(--ink)">${f}</text>`;
+  }
+  g += `<rect x="34" y="${TOP - 10}" width="282" height="12" rx="3" fill="#f6ead2" stroke="#8a6a55"/>`;
+  c.frets.forEach((_, s) => {
+    const w = 6 - s * .8;
+    g += `<rect x="${X(s) - w / 2}" y="${TOP - 10}" width="${w}" height="${H + 24}" fill="${s < 3 ? '#d9b26a' : '#e6e6e6'}"/>`;
+  });
+  c.frets.forEach((f, s) => {
+    if (!f) g += `<text x="${X(s)}" y="28" font-size="28" font-weight="700" fill="var(--ink)">${f === 0 ? 'O' : 'X'}</text>`;
+    else g += `<circle cx="${X(s)}" cy="${TOP + (f - .5) * GAP}" r="22" fill="#0d4fb8" stroke="#fff" stroke-width="4"/>
+      <text x="${X(s)}" y="${TOP + (f - .5) * GAP + 10}" font-size="28" font-weight="700" fill="#fff">${c.fingers[s]}</text>`;
+    g += `<text x="${X(s)}" y="332" font-size="20" fill="var(--ink)">${'EADGBE'[s]}</text>`;
+  });
+  $('neck').innerHTML = `<g text-anchor="middle" font-family="inherit">${g}</g>`;
+  $('neck').setAttribute('aria-label', `${c.name} chord. ` + c.frets.map((f, s) =>
+    `${STRING[s]} string: ${f === null ? "don't play" : f === 0 ? 'open' : `${FINGER[c.fingers[s]]} finger, fret ${f}`}`).join('. '));
+}
+function showChord(i) {
+  at = (i + CHORDS.length) % CHORDS.length;
+  const c = CHORDS[at];
+  drawNeck(c);
+  $('name').textContent = c.name;
+  $('count').textContent = `Chord ${at + 1} of ${CHORDS.length}`;
+  $('tip').textContent = c.tip;
+  store.set('guitar.chord', c.id);
+  document.querySelector('main').scrollTop = 0;
+}
+$('back').onclick = () => showChord(at - 1);
+$('next').onclick = () => showChord(at + 1);
+
+/* ---------- Metronome ----------
+   Clicks are booked on the audio clock a moment ahead, so the beat stays steady. */
+let ctx, out, timer, lock, playing = false, bpm = 60, nextTime = 0, beat = 0, queue = [];
+const lamps = [...$('beats').children];
+
+function click(time, strong) {
+  const osc = ctx.createOscillator(), vol = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(strong ? 1800 : 1200, time);
+  osc.frequency.exponentialRampToValueAtTime(strong ? 900 : 600, time + .04);
+  vol.gain.setValueAtTime(.0001, time);
+  vol.gain.exponentialRampToValueAtTime(strong ? .9 : .6, time + .002);
+  vol.gain.exponentialRampToValueAtTime(.0001, time + .07);
+  osc.connect(vol).connect(out);
+  osc.start(time);
+  osc.stop(time + .08);
+}
+function schedule() {
+  if (nextTime < ctx.currentTime) nextTime = ctx.currentTime + .05;
+  while (nextTime < ctx.currentTime + .12) {
+    click(nextTime, beat === 0);
+    queue.push({time: nextTime, beat});
+    nextTime += 60 / bpm;
+    beat = (beat + 1) % 4;
+  }
+}
+function light() {
+  if (!playing) return;
+  while (queue.length && queue[0].time <= ctx.currentTime) {
+    const b = queue.shift().beat;
+    lamps.forEach((l, i) => l.classList.toggle('on', i === b));
+  }
+  requestAnimationFrame(light);
+}
+async function keepAwake() {
+  try {
+    const l = await navigator.wakeLock.request('screen');
+    if (playing) lock = l; else l.release();
+  } catch {}
+}
+async function start() {
+  if (playing) return;
+  playing = true;
+  paint();
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state !== 'running') await ctx.resume();
+  } catch {
+    stop();
+    $('sound').textContent = 'The sound could not start. Close this page, open it again, and press Start.';
+    return;
+  }
+  if (!playing) return;
+  out = ctx.createGain();
+  out.connect(ctx.destination);
+  beat = 0; queue = []; nextTime = ctx.currentTime + .08;
+  schedule();
+  clearInterval(timer);
+  timer = setInterval(schedule, 25);
+  light();
+  keepAwake();
+}
+function stop() {
+  playing = false;
+  clearInterval(timer);
+  out?.disconnect();
+  lock?.release().catch(() => {});
+  lock = null;
+  lamps.forEach(l => l.classList.remove('on'));
+  paint();
+}
+function setSpeed(v) {
+  bpm = Math.min(140, Math.max(40, +v));
+  $('rate').value = bpm;
+  $('bpm').textContent = bpm;
+}
+$('play').onclick = () => playing ? stop() : start();
+$('stop').onclick = stop;
+$('rate').oninput = e => setSpeed(e.target.value);
+$('slower').onclick = () => setSpeed(bpm - 5);
+$('faster').onclick = () => setSpeed(bpm + 5);
+document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stop() });
+
+/* ---------- Seven-day plan ---------- */
+const DAYS = [
+  {title:'Meet E minor', task:'Tune your guitar. Then hold E minor, strum once, relax your hand, and repeat.', go:'Em'},
+  {title:'Add D', task:'Play each string of D slowly. Then swap between E minor and D.', go:'D'},
+  {title:'Add G', task:'Place your fingers for G one at a time. Then swap between G and D.', go:'G'},
+  {title:'Add C', task:'Play each string of C slowly. Then swap between G and C.', go:'C'},
+  {title:'Change on the beat', task:'Set the metronome to 60. Strum once on each click, and change chord every four clicks.', go:'metronome'},
+  {title:'Practise your song in parts', task:'Take the song in your guide one line at a time. Repeat the hardest change slowly.', go:'metronome'},
+  {title:'Play one full song', task:'Play your song from start to finish. If you slip, keep going. Then play it for someone.'}
+];
+const saved = store.get('guitar.days', []);
+const done = DAYS.map((_, i) => Array.isArray(saved) && saved[i] === true);
+
+$('days').innerHTML = DAYS.map((d, i) => `<li><label><input type="checkbox" id="day${i + 1}">
+  <span><b>Day ${i + 1}: ${d.title}</b>${d.task} About 15 minutes.</span></label>
+  ${d.go ? `<button class="big plain go" data-go="${d.go}">${d.go === 'metronome' ? 'Open metronome' : `Show me ${CHORDS.find(c => c.id === d.go).name}`}</button>` : ''}</li>`).join('');
+
+function showProgress() {
+  const n = done.filter(Boolean).length;
+  done.forEach((v, i) => $('day' + (i + 1)).checked = v);
+  $('fill').style.width = n / 7 * 100 + '%';
+  $('bar').setAttribute('aria-valuenow', n);
+  $('progress').textContent = `${n} of 7 days done. ` + (n === 7 ? 'You did it. You can play a song!'
+    : n === 0 ? 'Tick day 1 when you finish it.' : `Next up is day ${done.indexOf(false) + 1}.`);
+}
+$('days').onchange = e => {
+  done[e.target.id.slice(3) - 1] = e.target.checked;
+  store.set('guitar.days', done);
+  showProgress();
+};
+$('days').onclick = e => {
+  const go = e.target.dataset.go;
+  if (!go) return;
+  if (go === 'metronome') return open(go);
+  showChord(CHORDS.findIndex(c => c.id === go));
+  open('chords');
+};
+
+/* ---------- Moving between the three parts ---------- */
+const VIEWS = ['chords', 'metronome', 'plan'];
+let view = 'chords';
+function paint() {
+  $('play').textContent = playing ? 'Stop' : 'Start';
+  $('running').hidden = !playing || view === 'metronome';
+}
+function show() {
+  const h = location.hash.slice(1);
+  view = VIEWS.includes(h) ? h : 'chords';
+  VIEWS.forEach(v => $(v).hidden = v !== view);
+  document.querySelectorAll('nav button').forEach(b =>
+    b.dataset.view === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  document.querySelector('main').scrollTop = 0;
+  paint();
+}
+function open(v) { location.hash = v }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => open(b.dataset.view));
+addEventListener('hashchange', show);
+
+setSpeed(60);
+showChord(at);
+showProgress();
+show();
+}
+</script>
+</body>
+</html>
